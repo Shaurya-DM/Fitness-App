@@ -1,0 +1,6 @@
+{
+  "name": "PulseFit",
+  "description": "A fitness tracker to log workouts, run interval timers, monitor daily activity and hydration, and follow training progress over time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

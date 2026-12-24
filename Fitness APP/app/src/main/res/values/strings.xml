@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">PulseFit</string>
+    <string name="auth_headline">Train with focus.\nTrack every rep.</string>
+    <string name="auth_subtitle">Your workouts, hydration, interval timer, and personal progress—synced safely across every device.</string>
+    <string name="auth_sign_in_google">Continue with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_calories">Calories</string>
+    <string name="nav_workouts">Workouts</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_app_logo">PulseFit logo</string>
+    <string name="cd_auth_hero">Runner preparing on a stadium track at sunrise</string>
+    <string name="cd_workout_hero">Minimalist dumbbells, water bottle, and training wrap</string>
+    <string name="cd_strength_card">Barbell loaded with matte black weight plates</string>
+    <string name="cd_cardio_card">Outdoor running track leading toward sunrise</string>
+    <string name="cd_add_workout">Log new workout</string>
+    <string name="cd_add_meal">Log new meal</string>
+    <string name="cd_start_timer">Open live workout timer</string>
+    <string name="cd_sign_out">Sign out of PulseFit</string>
+    <string name="cd_delete">Delete entry</string>
+    <string name="cd_edit">Edit entry</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_add_water">Add water</string>
+    <string name="cd_remove_water">Subtract water</string>
+</resources>

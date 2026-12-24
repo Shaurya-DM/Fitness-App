@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User fitness goals, body metrics for BMR/TDEE maintenance calorie calculation, and preferred unit.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "dailyMinutesGoal": { "type": "integer" },
+        "dailyCaloriesGoal": { "type": "integer" },
+        "dailyCalorieIntakeGoal": { "type": "integer" },
+        "dailyWaterGoalMl": { "type": "integer" },
+        "weeklyWorkoutsGoal": { "type": "integer" },
+        "weightUnit": { "type": "string", "enum": ["KG", "LB"] },
+        "ageYears": { "type": "integer", "description": "Optional age in years (10 to 120)." },
+        "biologicalSex": { "type": "string", "enum": ["MALE", "FEMALE"] },
+        "heightCm": { "type": "number", "description": "Optional height in centimeters (80 to 250)." },
+        "bodyWeightKg": { "type": "number", "description": "Optional current body weight in kg (20 to 400)." },
+        "activityLevel": { "type": "string", "enum": ["SEDENTARY", "LIGHT", "MODERATE", "ACTIVE", "ATHLETE"] },
+        "goalType": { "type": "string", "enum": ["LOSE_FAST", "LOSE", "MAINTAIN", "GAIN", "GAIN_FAST"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "displayName", "dailyMinutesGoal", "dailyCaloriesGoal",
+        "dailyWaterGoalMl", "weeklyWorkoutsGoal", "weightUnit",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "A single completed fitness workout session logged by the user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["STRENGTH", "CARDIO", "HIIT", "MOBILITY", "OTHER"] },
+        "durationMinutes": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "completedDate": { "type": "string" },
+        "setsCount": { "type": "integer" },
+        "repsCount": { "type": "integer" },
+        "distanceKm": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "category", "durationMinutes", "caloriesBurned",
+        "completedDate", "createdAt", "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "A food or meal entry tracking calories, macros, micronutrients, quantity, and present nutrients.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "calories": { "type": "integer" },
+        "loggedDate": { "type": "string" },
+        "proteinG": { "type": "integer" },
+        "carbsG": { "type": "integer" },
+        "fatG": { "type": "integer" },
+        "fiberG": { "type": "number" },
+        "sugarG": { "type": "number" },
+        "sodiumMg": { "type": "integer" },
+        "potassiumMg": { "type": "integer" },
+        "calciumMg": { "type": "integer" },
+        "ironMg": { "type": "number" },
+        "vitaminCMg": { "type": "number" },
+        "vitaminDMcg": { "type": "number" },
+        "quantityGrams": { "type": "number" },
+        "quantityLabel": { "type": "string" },
+        "servings": { "type": "number" },
+        "nutrientHighlights": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "mealType", "calories", "loggedDate", "createdAt", "updatedAt"]
+    },
+    "HydrationLog": {
+      "title": "HydrationLog",
+      "description": "Daily hydration intake total keyed by calendar date YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "amountMl": { "type": "integer" },
+        "goalMl": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "amountMl", "goalMl", "createdAt", "updatedAt"]
+    },
+    "BodyMetric": {
+      "title": "BodyMetric",
+      "description": "Body weight check-in entry logged by the user.",
+      "type": "object",
+      "properties": {
+        "weightKg": { "type": "number" },
+        "recordedDate": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weightKg", "recordedDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores each authenticated user's profile, maintenance calorie body stats, and daily goals."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "User-isolated subcollection storing logged workout sessions and calories burned."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "User-isolated subcollection storing logged meals, macros, and micronutrients."
+    },
+    "/users/{userId}/hydration/{dateId}": {
+      "schema": { "$ref": "#/entities/HydrationLog" },
+      "description": "User-isolated subcollection storing daily water intake keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/bodyMetrics/{metricId}": {
+      "schema": { "$ref": "#/entities/BodyMetric" },
+      "description": "User-isolated subcollection storing body weight check-ins over time."
+    }
+  }
+}
